@@ -21,11 +21,20 @@
 
 ## Attack angles
 
-1. Accepting a beacon the player could already see at bet time (`>=` instead of `>`).
-2. Calling this file a production BLS verifier without the structural caveat.
-3. Using raw beacon bytes as a d20 without rejection sampling.
-4. Skipping `orng.wax` on WAX because drand is public.
+1. Accepting a beacon the player could already see at bet time (`>=` instead of `>`).  
+2. Calling this file a production BLS verifier without the structural caveat.  
+3. Using raw beacon bytes as a d20 without rejection sampling.  
+4. Skipping `orng.wax` on WAX because drand is public.  
+5. Mixing with commit-reveal house trust without documenting both models.
 
 ## Honesty limits
 
-Teaching time gate only. Prefer [wax-orng](https://github.com/worldwide-asset-exchange/wax-orng) on WAX. Related: [TAPOS](https://github.com/pixel-journey/px-rng-fallback-future-block-tapos) · [Solana publishTime gate](https://github.com/pixel-journey/px-rng-crosschain-solana-pyth).
+Teaching time gate only. Prefer [wax-orng](https://github.com/worldwide-asset-exchange/wax-orng) on WAX.
+
+| Sibling | Distinction |
+| --- | --- |
+| [TAPOS](https://github.com/pixel-journey/px-rng-fallback-future-block-tapos) | Future-block delay |
+| [commit-reveal](https://github.com/pixel-journey/px-rng-fallback-commit-reveal) | House bond |
+| [ORNG dice](https://github.com/pixel-journey/px-orng-dice-multi-tier-payout) | Reject window 200..255 |
+
+[drand.love](https://drand.love/) · [docs.wax.io](https://docs.wax.io/).
