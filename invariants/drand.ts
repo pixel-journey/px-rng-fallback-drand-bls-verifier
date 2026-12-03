@@ -129,3 +129,13 @@ export function uint32FromRandomness(randomness: string): number {
   if (!/^[0-9a-f]{64}$/.test(h)) throw new Error("bad randomness");
   return Number(BigInt("0x" + h.slice(0, 8)));
 }
+
+/**
+ * Seconds the beacon published strictly after the bet.
+ * Null when not after (same gate as verifyAndResolve).
+ */
+export function secondsAfterBet(bet: Bet, beacon: BeaconRound): number | null {
+  assertBeaconShape(beacon);
+  if (beacon.publishedTs <= bet.betTs) return null;
+  return beacon.publishedTs - bet.betTs;
+}
